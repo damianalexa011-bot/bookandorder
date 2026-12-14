@@ -1,0 +1,58 @@
+:root{--accent:#1f4d3a;--bg:#f7f6f3;--card:#fff;--ink:#1b1b19;--muted:#6d6b65;--line:#e4e1da}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{line-height:1.2;margin:.6em 0 .4em}h1{font-size:1.8rem}h2{font-size:1.2rem}h3{font-size:1rem}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}.wide{max-width:1500px}.narrow{max-width:560px}.tiny{max-width:380px}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:end}
+label{display:block;margin-bottom:8px;font-size:.9rem}
+input,select,textarea,button{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+label input,label select,label textarea{display:block;width:100%;margin-top:3px}
+input[type=color]{height:42px;padding:3px}
+.check input{display:inline;width:auto;margin:0 6px 0 0}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button.primary,button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.banner{background:#fff3d6;border-radius:8px;padding:8px 12px;color:#5c4300}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.shop{background:var(--accent);color:#fff;padding:32px 16px;text-align:center}.shop .muted{color:#fff;opacity:.85}
+.menu{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.menu>section:only-child{grid-column:1/-1}
+.item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.item p{margin:0}.buy{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#basket{position:sticky;top:12px}
+.line,.total{display:flex;justify-content:space-between;gap:8px}.line{padding:4px 0}.total{border-top:1px solid var(--line);padding-top:8px;font-size:1.1rem}
+.x{padding:0 9px}.primary{min-height:44px}form>.primary{width:100%}
+.fab{display:none}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-bottom:12px}
+.hero{padding-top:12vh;max-width:620px}.lead{font-size:1.2rem}footer{margin-top:30vh}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+.alert{border:2px solid #c2410c;background:#fff7ed}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b1b19;color:#fff;padding:10px 18px;border-radius:8px;z-index:20;max-width:90vw}
+.day{display:grid;grid-template-columns:100px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px}
+.cal{display:grid;overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:8px 8px 8px 0}
+.dh{text-align:center;font-weight:600;padding-bottom:8px}
+.hours,.col{position:relative}.hours span{position:absolute;right:8px;font-size:.75rem;color:var(--muted)}
+.col{border-left:1px solid var(--line);cursor:copy;background-image:linear-gradient(var(--line) 1px,transparent 1px)}
+.ev{position:absolute;left:3px;right:3px;overflow:hidden;text-align:left;padding:2px 6px;font-size:.75rem;line-height:1.3;background:var(--accent);color:#fff;border:0;border-radius:6px}
+.ev.done{opacity:.55}.ev.no_show{background:#b91c1c}.ev.blocked{background:#8a877f}
+dialog{border:1px solid var(--line);border-radius:12px;padding:20px;width:min(360px,92vw)}
+#ticket{display:none}
+@media(max-width:900px){.board{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.menu{grid-template-columns:1fr}#basket{position:static}.board{grid-template-columns:1fr}
+.fab{display:block;position:fixed;left:12px;right:12px;bottom:12px;background:var(--accent);color:#fff;text-align:center;padding:14px;border-radius:10px;text-decoration:none}.menu{padding-bottom:80px}}
+/* 80mm thermal ticket */
+@media print{
+  @page{margin:0}
+  body{background:#fff}
+  body>*:not(#ticket){display:none!important}
+  #ticket{display:block;width:72mm;padding:2mm;color:#000;font:13px/1.35 monospace}
+  #ticket h2{text-align:center;margin:0}#ticket p{margin:4px 0}
+  #ticket .tl{display:flex;justify-content:space-between;gap:6px}#ticket .big{font-size:18px;font-weight:700}
+}
